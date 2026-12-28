@@ -361,3 +361,11 @@ Optional TypeScript type-checking and compilation (after `npm install`):
 npm run typecheck
 npm run build
 ```
+
+---
+
+<div align="center">
+  <a href="https://github.com/iHarshalDawande">
+    <img src="./assets/hrshl-mark.png" alt="hrshl." width="96" />
+  </a>
+</div>
