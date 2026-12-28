@@ -1,9 +1,15 @@
 # Smart Parking Lot — Concurrency-Safe LLD
 
+[![CI](https://github.com/iHarshalDawande/smart-parking-lld/actions/workflows/ci.yml/badge.svg)](https://github.com/iHarshalDawande/smart-parking-lld/actions/workflows/ci.yml)
+![License: MIT](https://img.shields.io/badge/License-MIT-117A4B)
+![Last Commit](https://img.shields.io/github/last-commit/iHarshalDawande/smart-parking-lld?color=1858D6)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3178C6?logo=typescript&logoColor=white)
-![Node.js](https://img.shields.io/badge/Node.js-20%2B-339933?logo=node.js&logoColor=white)
 ![Zero Runtime Deps](https://img.shields.io/badge/runtime%20deps-0-0f766e)
 ![Tests](https://img.shields.io/badge/tests-15%2F15%20passing-16a34a)
+
+> **In Plain English:** Software that runs a multi-floor parking garage — assigning the right spot, calculating dynamic fees, and making sure two cars arriving at the exact same millisecond never get the same spot.
+
+> **Why I Built This & Trade-offs (Hiring Managers):** Naive LLD solutions ignore concurrency and fail under simultaneous requests. I chose **two-phase locking** (a tiny FIFO mutex for atomic spot reservation plus keyed per-spot/per-ticket locks) so slow payment I/O never blocks other cars entering. In-memory state keeps the design zero-dependency and easy to stress-test. **Next:** distributed Redis locks for multi-gate deployments.
 
 > **TL;DR:** A production-minded, zero-runtime-dependency **Low-Level Design (LLD)** of a multi-floor Smart Parking Lot in TypeScript and Node.js. It pairs **two-phase fine-grained concurrency control** (global FIFO reservation mutex + keyed per-spot/per-ticket locks) with **runtime-swappable Strategy allocation**, **configurable dynamic tiered pricing**, and **idempotent payment rollback** — proven under a 60-vehicle simultaneous burst on a 20-spot lot with **0 double-bookings** and **0 double-charges**.
 
