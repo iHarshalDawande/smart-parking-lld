@@ -1,17 +1,32 @@
+<div align="center">
+
 # Smart Parking Lot — Concurrency-Safe LLD
 
+**Multi-floor parking orchestration with zero double-bookings, swappable allocation strategies, and dynamic tiered pricing.**
+
 [![CI](https://github.com/iHarshalDawande/smart-parking-lld/actions/workflows/ci.yml/badge.svg)](https://github.com/iHarshalDawande/smart-parking-lld/actions/workflows/ci.yml)
-![License: MIT](https://img.shields.io/badge/License-MIT-117A4B)
-![Last Commit](https://img.shields.io/github/last-commit/iHarshalDawande/smart-parking-lld?color=1858D6)
-![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3178C6?logo=typescript&logoColor=white)
-![Zero Runtime Deps](https://img.shields.io/badge/runtime%20deps-0-0f766e)
-![Tests](https://img.shields.io/badge/tests-15%2F15%20passing-16a34a)
+![License: MIT](https://img.shields.io/badge/License-MIT-0f766e?style=flat-square)
+![Last Commit](https://img.shields.io/github/last-commit/iHarshalDawande/smart-parking-lld?style=flat-square&color=1d4ed8)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![Zero Deps](https://img.shields.io/badge/runtime%20deps-0-0f766e?style=flat-square)
+![Tests](https://img.shields.io/badge/tests-15%2F15%20PASS-0f766e?style=flat-square)
 
-> **In Plain English:** Software that runs a multi-floor parking garage — assigning the right spot, calculating dynamic fees, and making sure two cars arriving at the exact same millisecond never get the same spot.
+[Architecture](#system-architecture) · [Concurrency Proof](#concurrency-benchmarks--stress-tests) · [Structure](#project-structure) · [Quick Start](#quick-start)
 
-> **Why I Built This & Trade-offs (Hiring Managers):** Naive LLD solutions ignore concurrency and fail under simultaneous requests. I chose **two-phase locking** (a tiny FIFO mutex for atomic spot reservation plus keyed per-spot/per-ticket locks) so slow payment I/O never blocks other cars entering. In-memory state keeps the design zero-dependency and easy to stress-test. **Next:** distributed Redis locks for multi-gate deployments.
+</div>
 
-> **TL;DR:** A production-minded, zero-runtime-dependency **Low-Level Design (LLD)** of a multi-floor Smart Parking Lot in TypeScript and Node.js. It pairs **two-phase fine-grained concurrency control** (global FIFO reservation mutex + keyed per-spot/per-ticket locks) with **runtime-swappable Strategy allocation**, **configurable dynamic tiered pricing**, and **idempotent payment rollback** — proven under a 60-vehicle simultaneous burst on a 20-spot lot with **0 double-bookings** and **0 double-charges**.
+<br/>
+
+<details>
+<summary><strong>Design rationale, trade-offs & what's next</strong></summary>
+
+<br/>
+
+- **Why this shape:** Most LLD implementations break the moment two vehicles arrive in the same tick. Two-phase locking pairs a brief FIFO mutex for atomic spot reservation with keyed per-spot and per-ticket locks so slow payment I/O never stalls other entries.
+- **Key trade-off:** In-memory state keeps the runtime zero-dependency and trivially reproducible under a 60-vehicle simultaneous burst on a 20-spot lot (**0 double-bookings, 0 double-charges**).
+- **What's next:** A Redis-backed distributed `KeyedLockManager` for multi-gate deployments.
+
+</details>
 
 ---
 
@@ -367,3 +382,13 @@ Optional TypeScript type-checking and compilation (after `npm install`):
 npm run typecheck
 npm run build
 ```
+
+---
+
+<div align="center">
+  <a href="https://github.com/iHarshalDawande">
+    <img src="./assets/hrshl-mark.png" alt="hrshl." width="110" />
+  </a>
+  <br/>
+  <sub>Built by <a href="https://github.com/iHarshalDawande">Harshal Dawande</a> · <a href="https://github.com/iHarshalDawande/portfolio-showcase-site">Portfolio</a> · MIT License</sub>
+</div>
